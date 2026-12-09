@@ -31,14 +31,14 @@ class FoodServiceTest {
 
         Food food = new Food();
         food.setId(1L);
-        food.setName("Pizza");
+        food.setName("Parotta");
 
         when(foodRepository.findById(1L))
                 .thenReturn(Optional.of(food));
 
         FoodResponse result = foodService.getFoodById(1L);
 
-        assertEquals("Pizza", result.getName());
+        assertEquals("Parotta", result.getName());
 
         verify(foodRepository).findById(1L);
     }
